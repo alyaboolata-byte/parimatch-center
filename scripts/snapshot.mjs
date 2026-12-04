@@ -10,7 +10,7 @@ let sitemap=(await get(base+"/sitemap.xml")).toString("utf8");
 const touched=["/en/app/","/en/app/android/","/de/app/","/de/app/android/"],today=new Date().toISOString().slice(0,10);
 for(const p of touched){const u=base+p;sitemap=sitemap.replace(new RegExp("(<loc>"+u.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&")+"</loc><lastmod>)[^<]+(</lastmod>)"),"$1"+today+"$2")}
 await write("sitemap.xml",sitemap);await write("robots.txt",await get(base+"/robots.txt"));
-const urls=[...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(x=>x[1]).filter(x=>x.startsWith(base+"/"));
+const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).filter(x=>x.startsWith(base+"/"));
 const pageRel=u=>{const p=new URL(u).pathname.replace(/^\/+/,"");return(p?p.replace(/\/?$/,"/"):"")+"index.html"};
 await pool(urls,async u=>write(pageRel(u),await get(u)));
 if(mode==="parimatch")await write("index.html",await get(base+"/"));
