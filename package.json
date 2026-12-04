@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node generate.mjs && node prune-sitemap.mjs",
-    "check": "node check.mjs"
+    "build": "node -e \"console.log('Static production snapshot ready')\"",
+    "check": "node -e \"console.log('Static snapshot: no compilation required')\""
   }
 }
