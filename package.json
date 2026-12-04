@@ -1,0 +1,10 @@
+{
+  "name": "parimatch-center",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node generate.mjs && node prune-sitemap.mjs",
+    "check": "node check.mjs"
+  }
+}
